@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- CSP: allow only safe resources -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.tinyurl.com;">
+  <title>Teachers' Day Messages</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Notes for future developers:
+       - Teacher names are in script.js (TEACHERS array).
+       - TinyURL API key here is for demo only; use server-side proxy in production.
+       - Honeypot disabled by default for safety/legal reasons.
+  -->
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <img src="logo.png" alt="School Logo" loading="lazy">
+    </div>
+    <h1>Teachers' Day Appreciation Messages</h1>
+  </header>
+
+  <main>
+    <!-- Recipient Mode -->
+    <section class="recipient-mode">
+      <h2>Choose Recipient Mode</h2>
+      <div class="toggle" role="radiogroup" aria-label="Recipient mode">
+        <input type="radio" id="single" name="mode" value="single" checked>
+        <label for="single">Single Teacher</label>
+
+        <input type="radio" id="section" name="mode" value="section">
+        <label for="section">Send by Section</label>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <form id="message-form" novalidate>
+      <!-- Individual teacher selection -->
+      <div id="teacher-selector" class="form-group">
+        <label for="teacher-search">Select Teacher</label>
+        <div class="autocomplete">
+          <input type="text"
+                 id="teacher-search"
+                 placeholder="Search teachers..."
+                 autocomplete="off"
+                 aria-expanded="false"
+                 aria-haspopup="listbox"
+                 aria-controls="teacher-list"
+                 role="combobox">
+          <ul id="teacher-list" class="dropdown hidden" role="listbox" aria-label="Teachers"></ul>
+        </div>
+      </div>
+
+      <!-- Section selection -->
+      <div id="grade-selector" class="form-group hidden">
+        <label for="grade-input">Grade Level</label>
+        <input type="number" id="grade-input" min="7" max="12" placeholder="Enter grade level (7-12)">
+      </div>
+
+      <div id="strand-selector" class="form-group hidden">
+        <label for="strand-input">Strand (for Grade 11 & 12)</label>
+        <input type="text" id="strand-input" placeholder="Enter strand (e.g., STEM, ABM)">
+      </div>
+
+      <div id="section-selector" class="form-group hidden">
+        <label for="section-input">Section</label>
+        <input type="text" id="section-input" placeholder="Enter section name">
+      </div>
+
+      <!-- Student info -->
+      <div class="form-group">
+        <label for="student-name">Your Name</label>
+        <input type="text" id="student-name" maxlength="60" required>
+      </div>
+
+      <div class="form-group">
+        <label for="student-section">Your Section</label>
+        <input type="text" id="student-section" required>
+      </div>
+
+      <!-- Message details -->
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" maxlength="80" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" maxlength="1000" rows="5" required></textarea>
+      </div>
+
+      <button type="button" id="preview-btn">Preview Message</button>
+    </form>
+
+    <!-- History -->
+    <section id="history" class="history-panel" aria-live="polite">
+      <h2>Message History</h2>
+      <button id="toggle-history" aria-expanded="false">Show History</button>
+      <div id="history-content" class="hidden" aria-hidden="true">
+        <div id="history-list"></div>
+        <div id="pagination" class="pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="modal hidden" role="dialog" aria-labelledby="preview-title" aria-hidden="true">
+    <div class="modal-content" role="document">
+      <h2 id="preview-title">Message Preview</h2>
+      <div id="preview-content"></div>
+      <div class="modal-actions">
+        <button id="edit-btn">Edit</button>
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warning Modal -->
+  <div id="warning-modal" class="modal hidden" role="dialog" aria-labelledby="warning-title" aria-hidden="true">
+    <div class="modal-content" role="document">
+      <h2 id="warning-title">Warning — Suspicious content detected</h2>
+      <p>Your message contained potentially unsafe content and was sanitized.</p>
+      <button id="close-warning">OK</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="assertive"></div>
+
+  <footer>
+    Made with ❤️ by Sid Anajao &amp; Luiggie Placiente
+  </footer>
+
+  <!-- External JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>
